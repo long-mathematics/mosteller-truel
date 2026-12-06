@@ -10,8 +10,11 @@ Stationary existence continues to hold through four players with positive distin
 
 The arbitrary-player characterization does not imply universal existence. A weighted separation criterion and common-interest utilities give useful general existence theorems. The sole-survivor baseline with passing is verified in exact five- and six-player examples; a universal existence theorem for that baseline at arbitrary player count remains unsettled in this project.
 
+The [literature review](notes/literature-review.md), dated 6 December 2026, maps these results to earlier truel and stochastic-game work. Utility distinctions, survivor-identity preferences, recursive stopping-game reductions, and stationary nonexistence have established antecedents. Exact overlap for several specialized classifications remains unverified, especially where older full texts are unavailable. “Unsettled in this project” is not a literature-wide open-problem claim.
+
 ## Contents
 
+- [Literature review](notes/literature-review.md) and [43-entry bibliography](references.bib): source-by-source coverage, theorem locators, access limitations, and result-by-result research positioning.
 - [Arbitrary-player extension](notes/n-player.md): complete recursive characterization, exact algorithms, quadratic whole-game formulation, general existence criteria, complexity counts, and five- and six-player examples.
 - [Nonexistence with own sole survival strictly best](notes/n-player-nonexistence.md): a complete cyclic-utility phase diagram, a distinct-accuracy counterexample, embedding into every larger game, and the weighted-separation existence proof.
 - [General pure solver and global best responses](n_player.py): lazy enumeration of complete consistent pure MPE and a pure stationary best response against any rational stationary opponents.

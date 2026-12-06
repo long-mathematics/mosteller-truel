@@ -21,7 +21,11 @@ test for arbitrary positive accuracies, including ties.
 The proofs are self-contained. No novelty claim is made. Classical background
 includes D. M. Kilgour, "The Sequential Truel," International Journal of Game
 Theory 4, 151–174 (1975), [DOI: 10.1007/BF01780632](https://doi.org/10.1007/BF01780632).
-A full priority comparison with its detailed hypotheses is separate work.
+Toral and Amengual's
+[*Distribution of winners in truel games* (2005)](https://arxiv.org/abs/cond-mat/0505388)
+also recovers the baseline regimes using Markov chains. The
+[literature review](literature-review.md) records these antecedents and the
+remaining need to inspect Kilgour's detailed hypotheses and boundaries.
 
 ## 2. The best target, conditional on shooting
 

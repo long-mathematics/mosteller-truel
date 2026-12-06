@@ -25,6 +25,16 @@ These are stationary equilibrium profiles; their verification allows
 arbitrary unilateral behavioral deviations. History-dependent equilibrium
 profiles remain a separate research problem.
 
+**Literature context.** Survivor-set preferences, including preferences
+after one's own death, are explicit in
+[Kilgour and Brams (1997), Section 4](https://doi.org/10.1080/0025570X.1997.11996570)
+and [Bossert, Brams, and Kilgour (2002)](https://depot.erudit.org/dspace/bitstream/000665dd/1/000048pp.pdf).
+The reduction through smaller survivor sets to stopping games is already
+described by [Solan and Vieille (2003)](https://www.math.tau.ac.il/~eilons/deterministic4.pdf).
+The present framework supplies a precise formulation and specialized
+classification; the [literature review](literature-review.md) records
+the established foundations and unresolved priority comparisons.
+
 ## 1. Specify the payoff on every play
 
 Let \(N=\{1,\ldots,n\}\). A fixed cyclic order skips eliminated players.

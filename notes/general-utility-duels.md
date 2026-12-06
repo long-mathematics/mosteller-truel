@@ -6,6 +6,12 @@ proofs are direct consequences of the specified model; no novelty claim is
 made. They also show why stationary equilibrium existence cannot be assumed
 for unrestricted utilities.
 
+The [literature review](literature-review.md) compares this precise
+alternating, undiscounted model with terminal-payoff and discounted duel
+papers. Section 5 below already identifies the perfect-accuracy
+nonexistence example with a known stopping game; the complete
+arbitrary-utility classification has not been cleared for novelty.
+
 ## 1. Model and notation
 
 Players 1 and 2 alternate turns. On a turn, a player either shoots the other

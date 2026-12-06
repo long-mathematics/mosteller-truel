@@ -750,7 +750,7 @@ bound of two partially firing players.
 ## 11. Literature context
 
 S. Mastrakoulis and A. Kehagias, *Static Nuel Games with Terminal Payoff*
-(2024), [arXiv:2409.01681](https://arxiv.org/abs/2409.01681), studies fixed
+(2025 chapter; [2024 preprint](https://arxiv.org/abs/2409.01681)), studies fixed
 cyclic order with abstention forbidden. It proves stationary existence
 and gives computational examples, including four-player targeting of a
 weakest opponent. Its conclusion lists the abstention-allowed variant as
@@ -761,3 +761,9 @@ The present development keeps abstention available, uses the repository's
 solved truel continuations, and supplies an exact mixed-equilibrium
 classification and a separate existence proof for the stated four-player
 model. No complete literature-priority claim is made.
+
+The [dated literature audit](literature-review.md) gives Proposition 4.2
+and Algorithm 3 as the mandatory-shooting theorem locators, and Section
+5.2 as the source of the four-player examples. It also records earlier
+n-uel sources and the full-text gaps that remain before claiming a new
+passing-game existence or classification theorem.

@@ -21,6 +21,14 @@ the same smaller state. The result does not assert equilibrium existence,
 does not choose a unique equilibrium, and does not turn arbitrary
 algebraic lower-state values into rational coefficients.
 
+General algebraic equilibrium certification and recurrent-class handling
+are established stochastic-game methods; see
+[Ummels and Wojtczak (2011), Theorem 8 and Remark 14](https://arxiv.org/pdf/1109.6220).
+This note develops a representation adapted to cyclic elimination stages.
+The [literature review](literature-review.md) distinguishes that specialized
+representation from general semialgebraic existence results; it makes no
+novelty claim for the flow construction.
+
 ## 1. Stage data and the response conditions
 
 Let \(S\) contain \(m\) survivors in a fixed cyclic order. For each

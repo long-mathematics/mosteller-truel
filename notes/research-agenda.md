@@ -1,5 +1,11 @@
 # Research agenda and status
 
+The [literature review of 6 December 2026](literature-review.md) distinguishes
+proved statements in this archive from novelty claims. “Established in this
+archive” means that a proof or verified construction is provided here; it
+does not mean first established by this project. Earlier truel and
+stochastic-game work covers several of the principal ideas.
+
 ## Established in this archive
 
 - Arbitrary-player extension with exact complete pure-equilibrium enumeration, global pure stationary best responses against stationary mixed opponents, and a shared whole-game degree-two equilibrium formula. Candidate verification allows arbitrary unilateral behavioral deviations. See [the n-player note](n-player.md).
@@ -31,16 +37,26 @@
 1. Implement joint quantifier elimination or other exact projection of lower-equilibrium selectors and utility parameters from the shared quadratic whole-game formula. The implemented flow solver fully projects one stage with fixed rational lower continuations, including multiple perfect shooters; algebraic continuation inputs are supported by the formula compiler and verifier, but not yet by flow projection. Develop simpler closed-form regions and more efficient representations where the complete general description is too large. Zero accuracies remain outside the general multiplayer engine, although the arbitrary-utility duel note classifies their boundary.
 2. Characterize all history-dependent SPE using self-generating continuation-payoff sets with a valid infinite-play/transversality condition. Determine whether classical outcome or behavioral uniqueness holds; strict optimality relative to one continuation does not establish this.
 3. Use the now-proved survivor-utility framework to study equilibrium selection, Pareto frontiers, and interpretable subfamilies of the nine normalized truel coordinates or 28 normalized four-player coordinates. Death-indifference and own sole-survival utility 1 restrict preferences; they are not merely a normalization of arbitrary survivor-set utilities. Study how equilibrium sets change when peaceful lower continuations become credible, and seek concise phase diagrams beyond the fully resolved fighting-duel truel subclass.
-4. Resolve universal stationary existence for arbitrary player count under the sole-survivor baseline with passing permitted. The arbitrary-utility nonexistence theorem does not settle this restricted question. The four-player strict-sum proof mechanism fails at five players, although exact equilibria exist in the displayed examples. Seek stronger sufficient conditions or a baseline counterexample. For four players, universal pure-equilibrium existence, simpler global parameter regions, and bounds on the number of partially firing players also remain research questions.
+4. Resolve within this project universal stationary existence for arbitrary player count under the sole-survivor baseline with passing permitted, while first checking the closest older literature. No inspected source settles the exact question, but this is not a verified literature-wide open problem: Zeephongsekul's 1991 chapter and Kilgour's thesis remain incompletely accessible. The former is described as discounted by Kehagias (2023). The arbitrary-utility nonexistence theorem does not settle the restricted baseline. The four-player strict-sum proof mechanism fails at five players, although exact equilibria exist in the displayed examples. Seek stronger sufficient conditions or a baseline counterexample after that comparison. For four players, universal pure-equilibrium existence, simpler global parameter regions, and bounds on the number of partially firing players also remain questions in this project.
 5. Distinguish finite shot horizons from repeated independent truels. Investigate convergence of equilibrium payoff sets and strategies as horizons grow, with strategy class, utility aggregation, information, and topology specified. Nonconvergence is a research question, not an established impossibility theorem.
 6. Compare sequential, random-shooter, and simultaneous-shot models. In simultaneous models an empty final survivor set may occur, unlike the sequential model studied here.
 
-## Provenance and bibliography leads
+## Provenance and literature position
 
-This repository reconstructs mathematical material from research discussions in July 2026, including earlier questions about strategy classes and repeated games. No private correspondence or transcripts are reproduced. The classical puzzle is from Frederick Mosteller, *Fifty Challenging Problems in Probability with Solutions*. The prior research materials also identified arXiv:physics/0606181 (https://arxiv.org/abs/physics/0606181) as relevant literature on truels. Bibliographic details and priority comparisons require independent literature review. No novelty claim is made for the mathematical results here.
+This repository reconstructs mathematical material from research discussions in July 2026, including earlier questions about strategy classes and repeated games. No private correspondence or transcripts are reproduced. The classical puzzle is from Frederick Mosteller, *Fifty Challenging Problems in Probability with Solutions*. The relevant Amengual–Toral review is [arXiv:math/0606181](https://arxiv.org/abs/math/0606181); the previously recorded physics/0606181 identifier was unrelated.
 
-Mastrakoulis and Kehagias, *Static Nuel Games with Terminal Payoff* (2024),
-[arXiv:2409.01681](https://arxiv.org/abs/2409.01681), prove stationary
-existence for arbitrary player count in a model that explicitly forbids
-abstention. Their rule differs from the deliberate-missing game here;
-their theorem does not by itself resolve item 4.
+The [detailed audit](literature-review.md) and [bibliography](../references.bib)
+now document the principal predecessors and remaining access gaps. Kilgour
+(1975, 1977) is central to sequential and generalized truels; Knuth and
+Kilgour–Brams explicitly distinguish utility objectives and survivor
+preferences. Solan–Vieille (2003) supplies the smaller-game stopping
+reduction. General mean-payoff and MDP methods underlie algebraic
+verification, and the perfect-shot cyclic obstruction is already known.
+
+Mastrakoulis and Kehagias, *Static Nuel Games with Terminal Payoff*
+(2025 chapter; [2024 preprint](https://arxiv.org/abs/2409.01681)),
+Proposition 4.2 and Algorithm 3, prove constructive pure stationary
+existence for arbitrary player count with mandatory shooting. That
+theorem does not directly resolve item 4. Zeephongsekul (1991) is an
+earlier all-n source whose precise assumptions still require inspection.
+No novelty claim is made for the results in this archive.

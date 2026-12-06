@@ -19,6 +19,11 @@ existence theorem extends through four players. This note supplies exact
 complete five- and six-player examples and arbitrary-player algorithms;
 it does not claim a universal baseline existence theorem for larger games.
 
+The [literature review](literature-review.md) identifies established
+predecessors for the recursive reduction, mandatory-shooting existence,
+stationary nonexistence, and algebraic verification. The unresolved
+baseline question here is not asserted to be open throughout the literature.
+
 ## 1. The model and the outcome of every play
 
 Let the original player set be \(N=\{1,\ldots,n\}\), with a fixed cyclic
@@ -61,6 +66,23 @@ The general engine excludes zero accuracies. Their duel boundary is
 classified in the [arbitrary-utility duel note](general-utility-duels.md),
 but zero accuracies would require additional multiplayer closed-class
 cases below.
+
+### Relation to mean-payoff games
+
+Assign stage reward \(r_i(S,\text{actor})=u_i(S)\), extending singleton states
+by self-loops. Since \(S_t\) stabilizes on every play,
+
+\[
+\lim_{T\to\infty}\frac1T\sum_{t=0}^{T-1}r_i(S_t,\text{actor}_t)
+=u_i(S_\infty).
+\]
+
+This identification holds under arbitrary deviations. Thus the model is a
+finite mean-payoff stochastic game. Theorem 8 and Remark 14 of
+[Ummels and Wojtczak (2011)](https://arxiv.org/pdf/1109.6220) supply general
+existential-real equilibrium machinery; imposing the no-improvement
+conditions at every state gives the stationary MPE application.
+The specialized recursions below exploit monotone elimination.
 
 ## 2. Solve one survivor set from its smaller continuations
 
@@ -682,10 +704,11 @@ instances, not a universal existence proof.
 
 The rule allowing deliberate missing matters when comparing literature.
 Mastrakoulis and Kehagias, *Static Nuel Games with Terminal Payoff*
-(2024), [arXiv:2409.01681](https://arxiv.org/abs/2409.01681), establish
-stationary existence for a model in which every surviving actor must
-shoot. Their introduction explicitly excludes abstention. That theorem
-does not directly resolve the passing game studied here.
+(2025 chapter; [2024 preprint](https://arxiv.org/abs/2409.01681)),
+Proposition 4.2 and Algorithm 3, establish pure stationary existence
+by induction for a model in which every surviving actor must shoot.
+Their introduction explicitly excludes abstention. That theorem does not
+directly resolve the passing game studied here.
 
 Indeed, without passing, a short recursive construction works: every
 \(s_i=1\), so cycle miss probabilities are independent of target choices;
@@ -695,4 +718,12 @@ deviations. Induction therefore constructs a pure stationary MPE even
 with arbitrary preferences over singleton winners. Allowing passing
 adds the endogenous firing-rate and nontermination issues analyzed above.
 
-No claim of novelty or exhaustive priority review is made.
+The smaller-game stopping reduction for n-uels with abstention is already
+explicit in [Solan and Vieille (2003)](https://www.math.tau.ac.il/~eilons/deterministic4.pdf).
+Their time-dependent approximate SPE result does not imply exact
+physical-state stationary existence. Zeephongsekul's 1991 n-uel chapter
+announces stationary mixed existence and is described as discounted by
+[Kehagias (2023), Introduction and reference 10](https://www.mdpi.com/2073-4336/14/5/62).
+Its full assumptions have not been inspected. See the
+[literature audit](literature-review.md) for access limits and precise
+comparisons. No novelty or literature-wide open-problem claim is made.

@@ -17,6 +17,16 @@ unilateral deviations. They make no assertion about existence or
 nonexistence of unrestricted history-dependent equilibria. No novelty claim
 is made.
 
+**Literature position.** Generalized truel stationary nonexistence is already
+announced by [Kilgour (1977)](https://doi.org/10.1007/BF01774660).
+At perfect accuracy and \(t=1/3\), the reduced cycle below has exit vectors
+\((1/3,0,1),(1,1/3,0),(0,1,1/3)\), exactly the known obstruction in
+[Ummels (2010), Proposition 3.13 and Figure 3.3, p. 63](https://publications.rwth-aachen.de/record/63898/files/3451.pdf),
+also appearing up to scaling in Solan–Vieille (2003), Example 1.
+The imperfect-accuracy realizations and parameter classification require
+separate priority comparison. Kilgour's full assumptions have not yet been
+inspected; see the [literature review](literature-review.md).
+
 ## 1. Utility table and physical rules
 
 Players \(A,B,C\) act in the fixed cycle \(A,B,C\), skipping eliminated
@@ -442,6 +452,14 @@ in the full and mixed regimes, and the embedding into a larger physical
 game.
 
 ## 7. A sufficient existence theorem by weighted separation
+
+Convex continuation geometry and complementarity have antecedents in
+[Solan (2005)](https://www.math.tau.ac.il/~eilons/stationary7.pdf) and
+[Solan and Solan (2020)](https://arxiv.org/pdf/1707.02598).
+Their turn structures and approximate-equilibrium conclusions differ from
+the exact cyclic-stage result proved here. The
+[literature comparison](literature-review.md) does not certify this
+particular theorem as new.
 
 The obstruction above rules out a universal stationary existence theorem
 for arbitrary survivor-set utilities. A useful sufficient condition still

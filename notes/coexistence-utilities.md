@@ -1,5 +1,13 @@
 # Coexistence utility: complete stationary classification
 
+The distinction between survival and sole victory, and the universal-passing
+observation under survival preferences, are established in Knuth's
+*The Triel: A New Solution* (1973), reprinted with a 2011 addendum in
+[*Selected Papers on Fun and Games*](https://www-cs-faculty.stanford.edu/~knuth/fg.html),
+pp. 209–218. This note classifies the explicitly stated parameter family;
+the [literature review](literature-review.md) separates that task from the
+earlier conceptual observations.
+
 ## 1. Model, utility, and scope
 
 Three players have known, pairwise distinct accuracies in $(0,1]$. Shots are
