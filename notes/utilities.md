@@ -1,6 +1,8 @@
 # Survivor-set utilities and credible coexistence
 
-For sequential elimination games, the living set decreases and eventually stabilizes at a nonempty set S, even on infinite play. Define the payoff to player i as u_i(S), the utility of this final set. Normalize u_i(S)=0 if i is absent and u_i({i})=1. For a truel, there are nine remaining coordinates: two pairs containing each player and the full set, for each of three players. Assume values in [0,1] unless otherwise specified. Preferences can be weakly decreasing as additional opponents survive. The classical sole-survivor convention is the special case u_i(S)=0 for every nonsingleton S.
+For sequential elimination games, the living set decreases and eventually stabilizes at a nonempty set S, even on infinite play. Define the payoff to player i as u_i(S), the utility of this final set. Initially restrict preferences by assigning u_i(S)=0 whenever i is absent, and set u_i({i})=1. Tying all death outcomes is a substantive assumption, not an affine normalization of arbitrary survivor-set utilities. Under these assumptions a truel has nine remaining coordinates: two pairs containing each player and the full set, for each of three players. Assume values in [0,1] unless otherwise specified. Preferences can be weakly decreasing as additional opponents survive. The classical sole-survivor convention is the special case u_i(S)=0 for every nonsingleton S.
+
+The [common coexistence-utility classification](coexistence-utilities.md) now completely resolves the stationary family assigning a common value lambda to coexistence, for distinct positive accuracies and every lambda in [0,1]. It includes all stationary mixed families at the survival-only endpoint. The history-dependent example below is separate background; history is not used in that classification.
 
 ## Universal abstention
 
@@ -33,3 +35,4 @@ The acting player's values for pass and the two possible shots are:
 Thus each prescribed action maximizes continuation utility. Against any one player's deviation, the all-alive state is left almost surely: if A or C deviates, B's certain shot removes C whenever B moves while all are alive; if B deviates, A and C repeatedly target B with positive hit probability whenever all remain alive. Conditional on exit, the verified duel equilibria bound all future deviating payoffs. Applying the bounded-supermartingale argument to the three-player stage stopped at its exit, and then using those duel bounds, proves subgame perfection.
 
 This example shows that even strictly decreasing survivor-set utility need not imply the classical policy. It also illustrates why credible history-dependent retaliation can matter: an unconditional stationary AC truce is not an equilibrium when each player strictly prefers sole survival.
+
