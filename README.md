@@ -4,16 +4,24 @@ Research program on sequential truels, survivor-set utilities, equilibrium verif
 
 The baseline assigns utility 1 to being the sole survivor and 0 to every other outcome, including infinite coexistence. The research now develops arbitrary player-specific and survivor-set-dependent utilities, assigning a payoff to every eventual nonempty survivor set. Equilibrium strategies use only the survivor set and next shooter; verification allows arbitrary unilateral deviations.
 
-The baseline duel and distinct-accuracy truel classifications, the full common-coexistence family, and the four-player sole-survivor existence theorem remain available. The broader framework gives a complete arbitrary-utility duel classification and recursive mixed-equilibrium conditions for any finite number of players. For fixed rational lower continuations, an exact flow-polyhedron solver handles general utilities, including signed payoffs and survivor-identity preferences.
+The baseline duel and distinct-accuracy truel classifications, the full common-coexistence family, and the four-player sole-survivor existence theorem remain available. The broader framework now includes arbitrary-player pure equilibrium enumeration, global best responses, a whole-game quadratic equilibrium certificate, and a complete mixed-stage flow solver for fixed rational lower continuations. Positive accuracies may be tied and may include several perfect shooters.
 
-Stationary existence continues to hold through four players with positive distinct accuracies whenever each player strictly prefers winning to a common payoff for every other singleton winner, regardless of the values assigned to larger survivor sets. Fully unrestricted preferences can prevent stationary equilibrium already in a duel.
+Stationary existence continues to hold through four players with positive distinct accuracies whenever each player strictly prefers winning to a common payoff for every other singleton winner, regardless of the values assigned to larger survivor sets. Fully unrestricted preferences can prevent stationary equilibrium already in a duel. More strongly, a truel can have no stationary equilibrium even when own sole survival is everyone's strictly best outcome, all utilities lie in [0,1], and every draw is worth zero. The exact obstruction embeds into every larger player count.
+
+The arbitrary-player characterization does not imply universal existence. A weighted separation criterion and common-interest utilities give useful general existence theorems. The sole-survivor baseline with passing is verified in exact five- and six-player examples; a universal existence theorem for that baseline at arbitrary player count remains unsettled in this project.
 
 ## Contents
 
+- [Arbitrary-player extension](notes/n-player.md): complete recursive characterization, exact algorithms, quadratic whole-game formulation, general existence criteria, complexity counts, and five- and six-player examples.
+- [Nonexistence with own sole survival strictly best](notes/n-player-nonexistence.md): a complete cyclic-utility phase diagram, a distinct-accuracy counterexample, embedding into every larger game, and the weighted-separation existence proof.
+- [General pure solver and global best responses](n_player.py): lazy enumeration of complete consistent pure MPE and a pure stationary best response against any rational stationary opponents.
+- [Whole-game algebraic certificates](n_player_mixed.py): exact rational/algebraic evaluation, fixed-stage formulas, shared quadratic whole-game formulas, and symbolic utility parameters.
+- [Complete mixed-stage solver](n_player_mixed_stage.py) and [block-flow proof](notes/n-player-mixed-stages.md): all fixed-rational-continuation equilibria, including several perfect shooters and off-path incentives.
+- [Executable multiplayer examples](examples/n_player_examples.py) and [complete exact output](examples/n_player_equilibria.json): full policies and values for every initial shooter in five- and six-player games.
 - [General survivor-utility framework](notes/survivor-utility-framework.md): utility hierarchy, complete recursive equilibrium conditions, exact mixed support systems, robustness and nonexistence, universal peace, and Pareto distinctions.
 - [Arbitrary-utility duels](notes/general-utility-duels.md): every stationary mixed equilibrium, all preference ties, and an exact necessary-and-sufficient nonexistence criterion.
 - [General utility engine](survivor_utilities.py): exact eventual-survivor distributions, full payoff vectors including eliminated-player preferences, complete deviation certificates, and pure stage enumeration.
-- [General mixed-stage solver](survivor_utility_mixed.py): all stationary mixtures for fixed rational continuations, including the strict infinite-play conditions omitted by ordinary one-step checks.
+- [Single-cycle mixed solver](survivor_utility_mixed.py): the earlier fixed-rational-continuation interface for at most one perfect shooter, including the strict infinite-play conditions omitted by ordinary one-step checks.
 - [Utility regions](survivor_utility_regions.py): the complete linear inequalities in utility coordinates supporting a fixed stationary profile; 21 checks for a truel and 76 for four players.
 - [Two-player duel: complete stationary solution](notes/duel.md): uniqueness with stationary randomization, exact winning probabilities, verification of complete deviations, and accuracy boundary cases.
 - [Three-player stationary classification](notes/stationary-truel.md): explicit action rules for distinct positive accuracies, both cyclic orientations, exact indifference boundaries, and a finite test that also handles tied accuracies.
@@ -89,6 +97,47 @@ for cell in equilibrium_cells(game):
 
 Each cell retains every vertex of its flow polytope; arbitrary convex combinations recover all equilibria in that fiber. Cells can overlap and should not be counted as distinct equilibria. At lower-truel indifference boundaries, the full mathematical classification varies the explicit continuation selectors; the optional program projects the remaining scalar parameter for a fixed rational selector choice.
 
+## Arbitrary-player games
+
+The same physical rules and utility table work for any finite number of players. Enumerate complete pure equilibria and compute a global unilateral best response with exact fractions:
+
+~~~python
+import survivor_utilities as games
+from n_player import iter_pure_equilibria, best_response
+
+accuracies = ("1/5", "2/5", "3/5", "4/5", "1")
+utilities = games.utility_table(5, lambda i, S: int(S == frozenset((i,))))
+game = games.build_game(accuracies, utilities)
+equilibrium = next(iter_pure_equilibria(game, max_results=1))
+assert games.is_equilibrium(game, equilibrium.profile)
+response = best_response(game, equilibrium.profile, "A")
+assert all(gain == 0 for gain in response.gains.values())
+~~~
+
+The enumerator preserves one shared policy on every lower survivor set. Omitting `max_results` and exhausting the iterator enumerates every pure complete equilibrium. A truncated search does not establish uniqueness, and an empty pure search does not rule out mixed equilibria.
+
+~~~bash
+python examples/n_player_examples.py
+python examples/n_player_examples.py --json
+python certificates/cyclic_nonexistence.py
+~~~
+
+For the five-player example above, exhaustive enumeration gives exactly one complete pure MPE. Its full-population actions are A passing, B shooting E, C shooting B, D shooting E, and E shooting D. The executable also verifies a six-player equilibrium and a near-perfect five-player example where the sufficient four-player sum bound fails even though an equilibrium exists.
+
+For exact mixed and preference calculations:
+
+~~~python
+from n_player_mixed import compile_game
+from n_player_mixed_stage import solve_stage
+
+system = compile_game(game)
+assert system.contains(equilibrium.profile)
+preference_system = compile_game(game, symbolic_utilities=True)
+# preference_system.formula keeps every utility entry symbolic.
+~~~
+
+`solve_stage` classifies all stationary mixtures after smaller-state continuations have been fixed. The whole-game compiler shares those smaller values across all parents and produces exact degree-two polynomial conditions, with explicit infinite-play guards. It checks exact algebraic candidates but does not itself perform general quantifier elimination.
+
 ## Player-specific and survivor-set-dependent utility
 
 Provide one payoff vector for every nonempty eventual survivor set, including outcomes in which a player has been eliminated. The core accepts arbitrary rational utilities and positive accuracies, including ties and several perfect shooters.
@@ -120,7 +169,7 @@ print(games.evaluate(game, profile)[frozenset((0, 1, 2)), 0])
 The equilibrium is A shooting B, B shooting C, and C shooting B. The exact mixed solver also proves uniqueness for these selected lower continuations:
 
 ~~~python
-from survivor_utility_mixed import solve_stage
+from n_player_mixed_stage import solve_stage
 
 solution = solve_stage(stage)
 assert solution.all_pass is None
@@ -128,7 +177,7 @@ for cell in solution.cells:
     print(cell.profile(cell.sample_parameter))
 ~~~
 
-Unlike the baseline, general utility cells can exclude some boundary faces. Their vertices describe the closed polytope; the stored strict guards determine which convex combinations are equilibria. The default profile uses the admissible barycenter. The solver supports at most one perfect shooter; the general mathematical conditions and core verifier also cover several.
+Unlike the baseline, general utility cells can exclude some boundary faces. Their vertices describe the closed polytope; the stored strict guards determine which convex combinations are equilibria. The default profile uses the admissible barycenter. If several perfect shooters fire fully, independent first-hit flow blocks preserve their separate off-path incentives. The older `survivor_utility_mixed.py` interface remains available for stages with at most one perfect shooter.
 
 To obtain every utility table supporting a fixed complete strategy:
 
@@ -140,7 +189,7 @@ assert len(region.inequalities) == 21
 assert region.contains(game.utilities)
 ~~~
 
-All core calculations and utility-region coefficients use exact fractions. The optional mixed solver may return exact algebraic probabilities, which need algebraic arithmetic for subsequent evaluation. It fixes the lower-state continuations supplied to it; simultaneous symbolic elimination of all lower selectors and utility parameters is described mathematically but is not implemented.
+All core calculations and utility-region coefficients use exact fractions. The optional mixed solver may return exact algebraic probabilities; `n_player_mixed.evaluate` and its certificate checkers evaluate these without rounding. Stage-level flow projection fixes the rational lower-state continuations supplied to it. The whole-game polynomial compiler permits shared lower selectors and symbolic utility parameters, but simultaneous general quantifier elimination is not implemented.
 
 The notes distinguish mathematical proofs from research questions; no novelty or peer-review claim is made. The classical problem is due to Frederick Mosteller. The initial archive reconstructs technical results from the July 2026 research discussions rather than reproducing their transcripts; subsequent notes develop the explicitly stated baseline model.
 

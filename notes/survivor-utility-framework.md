@@ -7,11 +7,19 @@ for any number of players, a constructive mixed classification for fixed
 lower continuations, utility regions supporting a fixed strategy, and
 existence and nonexistence results.
 
-The principal application is to three and four players. The general
-verification theorem permits any positive accuracies, including ties and
-multiple perfect shooters. The one-parameter flow solver assumes at most one
-perfect shooter. The inherited four-player existence theorem uses the
-positive, pairwise-distinct accuracy assumptions of the baseline research.
+The detailed applications in this note concern three and four players.
+The [arbitrary-player extension](n-player.md) adds complete pure enumeration,
+global best responses, a shared quadratic whole-game formula, and exact
+five- and six-player examples. The general verification theorem permits
+any positive accuracies, including ties and multiple perfect shooters.
+The inherited four-player existence theorem uses the positive,
+pairwise-distinct accuracy assumptions of the baseline research.
+
+The [complete mixed-stage solver](n-player-mixed-stages.md) now handles
+several perfect shooters by a zero-cycle block partition. The
+[cyclic-utility nonexistence theorem](n-player-nonexistence.md) strengthens
+the obstruction below: even own sole survival strictly best and all draws
+worth zero do not ensure stationary equilibrium, starting with three players.
 
 These are stationary equilibrium profiles; their verification allows
 arbitrary unilateral behavioral deviations. History-dependent equilibrium
@@ -525,10 +533,13 @@ open intervals and exact algebraic values at isolated fibers. It retains
 the strict guards. This is a full fixed-continuation mixed solution,
 not merely a search over a finite grid of strategies.
 
-Several perfect shooters require the polynomial system of Section 6 or a
-further zero-prefix partition: a single first-cycle flow can hide actions
-after a certain first hit. The general evaluator, verifier, and pure
-enumerator do support that boundary.
+Several perfect shooters require a zero-prefix partition: a single
+first-cycle flow can hide actions after a certain first hit. This
+partition is now implemented in
+[n_player_mixed_stage.py](../n_player_mixed_stage.py), with the complete
+[block-flow proof](n-player-mixed-stages.md). Independent blocks ending at
+full perfect shooters preserve all off-path incentives. The polynomial
+system of Section 6 remains an alternative without prefix division.
 
 ## 8. Linear utility regions for any fixed strategy
 
@@ -792,6 +803,24 @@ At perfect accuracies this is an affine rescaling of the established cyclic
 stopping-game obstruction discussed in the duel note. No novelty claim
 is made for that obstruction.
 
+### Strict preference for own sole survival is still insufficient
+
+The [arbitrary-player extension](n-player-nonexistence.md) supplies a
+stronger obstruction starting with three players. Take order ABC,
+accuracies \((3/4,4/5,9/10)\), singleton vectors
+\(u(A)=(1,1/4,0)\), \(u(B)=(0,1,1/4)\), and
+\(u(C)=(1/4,0,1)\), and zero for every nonsingleton outcome. Every
+player strictly prefers its own sole survival, every utility is in
+\([0,1]\), and every draw is worth zero. All duels uniquely prescribe
+mutual shooting, but the truel has no stationary mixed MPE.
+
+The proof checks all activity patterns and gives an exact multiplicative
+contradiction when all three fire. It embeds into every larger player
+count. The same note classifies a symmetric cyclic-preference family
+completely and proves a weighted-separation condition sufficient for
+stationary stage existence at any player count. Neither result settles
+universal arbitrary-player existence for the sole-survivor baseline.
+
 ## 11. Universal peace, credibility, and Pareto optimality
 
 Passing at the current set with fighting lower continuations is different
@@ -850,6 +879,13 @@ one-parameter flow projection to arbitrary signed utilities, with explicit
 strict guards for excluded single-active faces. It solves a stage for
 fixed rational lower continuations and at most one perfect shooter.
 
+[The complete mixed-stage solver](../n_player_mixed_stage.py) extends that
+interface to any number of perfect shooters. Positive-cycle cells retain
+the one-parameter description; zero-cycle cells use independent flow
+blocks to preserve every off-path response. The
+[arbitrary-player pure solver](../n_player.py) enumerates complete shared
+lower-policy selections and computes global unilateral best responses.
+
 [The utility-region module](../survivor_utility_regions.py) supplies the
 exact rational inequalities (18) for a fixed complete profile. These can
 be intersected with normalization, monotonicity, or parameter-family
@@ -868,12 +904,15 @@ continuations for stage-level mixed computation. Repeating the finite
 recursive construction over all choices gives the full theoretical
 correspondence.
 
-The standard-library core and utility-region module use rational strategy probabilities.
-The optional mixed solver can also return exact irrational algebraic
-probabilities, certified by its symbolic projection; those outputs cannot be
-passed directly to a Fraction-based evaluator without extending its scalar
-arithmetic. This is an arithmetic-interface limitation, not a rounding step
-or a restriction on the mathematical mixed classification.
+The standard-library core and utility-region module use rational strategy
+probabilities. The optional mixed solvers can also return exact irrational
+algebraic probabilities, certified by symbolic projection. The
+[algebraic compiler and evaluator](../n_player_mixed.py) now evaluates and
+checks these without rounding, including preferences of eliminated
+players. It also compiles the entire shared quadratic system, with optional
+symbolic utility entries. General simultaneous quantifier elimination is
+not implemented; this is distinct from the now-resolved arithmetic and
+multiple-perfect-shooter boundaries.
 
 ## 13. Relation to existing literature
 
