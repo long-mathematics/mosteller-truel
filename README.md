@@ -2,12 +2,19 @@
 
 Research program on sequential truels, survivor-set utilities, equilibrium verification, and extensions to multiplayer elimination games.
 
-The baseline assigns utility 1 to being the sole survivor and 0 to every other outcome, including infinite coexistence. The research now also classifies the full common-coexistence-utility family: utility 1 for sole survival, a parameter between 0 and 1 for survival with others, and 0 for death. The complete mixed-equilibrium theorems use positive, pairwise distinct accuracies, a fixed cyclic firing order, and stationary strategies in the survivor set and next shooter.
+The baseline assigns utility 1 to being the sole survivor and 0 to every other outcome, including infinite coexistence. The research now develops arbitrary player-specific and survivor-set-dependent utilities, assigning a payoff to every eventual nonempty survivor set. Equilibrium strategies use only the survivor set and next shooter; verification allows arbitrary unilateral deviations.
 
-The four-player sole-survivor model now has a stationary existence theorem and a complete constructive mixed-equilibrium classification by one-parameter polyhedra, with explicit parameters for any indifferent truel continuations.
+The baseline duel and distinct-accuracy truel classifications, the full common-coexistence family, and the four-player sole-survivor existence theorem remain available. The broader framework gives a complete arbitrary-utility duel classification and recursive mixed-equilibrium conditions for any finite number of players. For fixed rational lower continuations, an exact flow-polyhedron solver handles general utilities, including signed payoffs and survivor-identity preferences.
+
+Stationary existence continues to hold through four players with positive distinct accuracies whenever each player strictly prefers winning to a common payoff for every other singleton winner, regardless of the values assigned to larger survivor sets. Fully unrestricted preferences can prevent stationary equilibrium already in a duel.
 
 ## Contents
 
+- [General survivor-utility framework](notes/survivor-utility-framework.md): utility hierarchy, complete recursive equilibrium conditions, exact mixed support systems, robustness and nonexistence, universal peace, and Pareto distinctions.
+- [Arbitrary-utility duels](notes/general-utility-duels.md): every stationary mixed equilibrium, all preference ties, and an exact necessary-and-sufficient nonexistence criterion.
+- [General utility engine](survivor_utilities.py): exact eventual-survivor distributions, full payoff vectors including eliminated-player preferences, complete deviation certificates, and pure stage enumeration.
+- [General mixed-stage solver](survivor_utility_mixed.py): all stationary mixtures for fixed rational continuations, including the strict infinite-play conditions omitted by ordinary one-step checks.
+- [Utility regions](survivor_utility_regions.py): the complete linear inequalities in utility coordinates supporting a fixed stationary profile; 21 checks for a truel and 76 for four players.
 - [Two-player duel: complete stationary solution](notes/duel.md): uniqueness with stationary randomization, exact winning probabilities, verification of complete deviations, and accuracy boundary cases.
 - [Three-player stationary classification](notes/stationary-truel.md): explicit action rules for distinct positive accuracies, both cyclic orientations, exact indifference boundaries, and a finite test that also handles tied accuracies.
 - [Coexistence utilities and the survival-only endpoint](notes/coexistence-utilities.md): the exact coexistence threshold, all stationary mixed families for every selection of duel continuations, perfect-accuracy exceptions, exact pure-equilibrium counts, and Pareto selection.
@@ -17,7 +24,7 @@ The four-player sole-survivor model now has a stationary existence theorem and a
 - [Four-player existence certificate](certificates/four_player_existence.py): a standard-library proof of the strict positivity estimate used in the existence theorem.
 - [Exact truel solver](truel.py): lists every pure stationary equilibrium for specified positive accuracies and reports exact winning probabilities; also evaluates stationary mixtures.
 - [Classical model and exact equilibrium proof](notes/classical.md): all subgames, arbitrary unilateral behavioral deviations, and corrected firing-order probabilities.
-- [Survivor-set utilities](notes/utilities.md): a precise infinite-play convention, coexistence equilibrium, and an explicit nonstationary equilibrium with credible retaliation.
+- [Earlier survivor-set utility example](notes/utilities.md): an explicit nonstationary equilibrium with credible retaliation, separate from the stationary framework.
 - [Research agenda and provenance](notes/research-agenda.md): stationary versus history-dependent equilibria, multiplayer and repeated games, and limitations of the recovered material.
 - `tests/test_duel.py`, `tests/test_truel.py`, and `tests/test_classical.py`: exact rational checks of the duel and truel classifications and the classical and utility examples, executable with Python's standard library.
 
@@ -81,6 +88,59 @@ for cell in equilibrium_cells(game):
 ~~~
 
 Each cell retains every vertex of its flow polytope; arbitrary convex combinations recover all equilibria in that fiber. Cells can overlap and should not be counted as distinct equilibria. At lower-truel indifference boundaries, the full mathematical classification varies the explicit continuation selectors; the optional program projects the remaining scalar parameter for a fixed rational selector choice.
+
+## Player-specific and survivor-set-dependent utility
+
+Provide one payoff vector for every nonempty eventual survivor set, including outcomes in which a player has been eliminated. The core accepts arbitrary rational utilities and positive accuracies, including ties and several perfect shooters.
+
+This example rewards A and C for surviving together. AC therefore has a credible peaceful continuation:
+
+~~~python
+import survivor_utilities as games
+
+utilities = games.utility_table(
+    3,
+    lambda i, S: int(i in S and (len(S) == 1 or S == frozenset((0, 2)))),
+)
+game = games.build_game(("1/4", "1/2", "3/4"), utilities)
+lower = {
+    "AB": ("B", "A"),
+    "AC": (None, None),
+    "BC": ("C", "B"),
+}
+stage = games.build_stage(game, "ABC", lower)
+equilibria = games.pure_stage_equilibria(stage)
+profile = {**lower, "ABC": equilibria[0].profile}
+
+assert games.is_equilibrium(game, profile)
+print(games.evaluate(game, profile)[frozenset((0, 1, 2)), 0])
+# (Fraction(109, 145), Fraction(36, 145), Fraction(17, 29))
+~~~
+
+The equilibrium is A shooting B, B shooting C, and C shooting B. The exact mixed solver also proves uniqueness for these selected lower continuations:
+
+~~~python
+from survivor_utility_mixed import solve_stage
+
+solution = solve_stage(stage)
+assert solution.all_pass is None
+for cell in solution.cells:
+    print(cell.profile(cell.sample_parameter))
+~~~
+
+Unlike the baseline, general utility cells can exclude some boundary faces. Their vertices describe the closed polytope; the stored strict guards determine which convex combinations are equilibria. The default profile uses the admissible barycenter. The solver supports at most one perfect shooter; the general mathematical conditions and core verifier also cover several.
+
+To obtain every utility table supporting a fixed complete strategy:
+
+~~~python
+from survivor_utility_regions import utility_region
+
+region = utility_region(game, profile)
+assert len(region.inequalities) == 21
+assert region.contains(game.utilities)
+~~~
+
+All core calculations and utility-region coefficients use exact fractions. The optional mixed solver may return exact algebraic probabilities, which need algebraic arithmetic for subsequent evaluation. It fixes the lower-state continuations supplied to it; simultaneous symbolic elimination of all lower selectors and utility parameters is described mathematically but is not implemented.
 
 The notes distinguish mathematical proofs from research questions; no novelty or peer-review claim is made. The classical problem is due to Frederick Mosteller. The initial archive reconstructs technical results from the July 2026 research discussions rather than reproducing their transcripts; subsequent notes develop the explicitly stated baseline model.
 

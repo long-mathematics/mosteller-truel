@@ -1,5 +1,12 @@
 # Survivor-set utilities and credible coexistence
 
+The [general utility framework](survivor-utility-framework.md) now gives the
+complete recursive stationary-equilibrium conditions for arbitrary
+player-specific and survivor-set-dependent utilities, an exact duel
+classification, and general evaluation and mixed-stage software. This older
+note preserves the explicit history-dependent example below; history is
+excluded from the new stationary equilibrium profiles.
+
 For sequential elimination games, the living set decreases and eventually stabilizes at a nonempty set S, even on infinite play. Define the payoff to player i as u_i(S), the utility of this final set. Initially restrict preferences by assigning u_i(S)=0 whenever i is absent, and set u_i({i})=1. Tying all death outcomes is a substantive assumption, not an affine normalization of arbitrary survivor-set utilities. Under these assumptions a truel has nine remaining coordinates: two pairs containing each player and the full set, for each of three players. Assume values in [0,1] unless otherwise specified. Preferences can be weakly decreasing as additional opponents survive. The classical sole-survivor convention is the special case u_i(S)=0 for every nonsingleton S.
 
 The [common coexistence-utility classification](coexistence-utilities.md) now completely resolves the stationary family assigning a common value lambda to coexistence, for distinct positive accuracies and every lambda in [0,1]. It includes all stationary mixed families at the survival-only endpoint. The history-dependent example below is separate background; history is not used in that classification.
